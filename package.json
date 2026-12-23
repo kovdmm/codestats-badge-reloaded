@@ -1,36 +1,30 @@
 {
-  "name": "codestats-web",
-  "description": "Dynamic SVG badges for your Code::Stats profile — show off your XP, top languages, and coding activity in your GitHub README",
-  "version": "0.1.0",
+  "name": "codestats-badge-reloaded",
+  "version": "1.0.0",
+  "description": "Dynamic SVG cards, badges and activity graphs for Code::Stats profiles",
   "license": "GPL-3.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "biome lint .",
-    "format": "biome check --write .",
-    "ci": "biome ci",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "badges:generate": "vitest run app/lib/tests/publicBadges.test.ts --update"
+  "type": "module",
+  "engines": {
+    "node": ">=24"
   },
-  "dependencies": {
-    "next": "^16.5.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+  "scripts": {
+    "dev": "tsx watch dev.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "tsx --test test/render.test.ts",
+    "typecheck": "tsc --noEmit",
+    "ci": "yarn format:check && yarn lint && yarn typecheck && yarn test"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@tailwindcss/postcss": "^4",
-    "@types/next": "^9.0.0",
-    "@types/node": "^26",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@vitest/coverage-v8": "^5.1.2",
-    "tailwindcss": "^4",
-    "typescript": "^6",
-    "vitest": "^5.1.2"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
   }
 }

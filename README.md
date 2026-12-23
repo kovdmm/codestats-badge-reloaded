@@ -1,133 +1,108 @@
 <p align="center">
-  <img src="public/logos/badge-logo.svg" width="120" height="120" alt="Code::Stats Badge logo" />
+  <img src="public/logo.svg" width="96" height="96" alt="Code::Stats Badge logo" />
 </p>
 
-# codestats-badge
+# codestats-badge-reloaded
 
-[![CodeFactor](https://www.codefactor.io/repository/github/nottherealwallyx/codestats-badge/badge)](https://www.codefactor.io/repository/github/nottherealwallyx/codestats-badge)
-[![CI](https://github.com/NotTheRealWallyx/codestats-badge/actions/workflows/ci.yml/badge.svg)](https://github.com/NotTheRealWallyx/codestats-badge/actions/workflows/ci.yml) [![codecov](https://codecov.io/github/NotTheRealWallyx/codestats-badge/graph/badge.svg?token=RW1A4NQTRT)](https://codecov.io/github/NotTheRealWallyx/codestats-badge)
+SVG cards, badges and activity graphs with your [Code::Stats](https://codestats.net) levels and XP. The project runs as Vercel functions.
 
-📊 A dynamic SVG badge generator for [Code::Stats](https://codestats.net) profiles, perfect for embedding your XP and top languages in your GitHub README.
+Rebuilt from [NotTheRealWallyx/codestats-badge](https://github.com/NotTheRealWallyx/codestats-badge) (GPL-3.0), keeping its badge colors and URLs. The architecture, rendering and site follow [kovdmm/codewars-badge-reloaded](https://github.com/kovdmm/codewars-badge-reloaded).
 
-<p align="center">
-  <img src="public/badges/default-badge.svg" alt="Code::Stats XP badge example" width="360" /><br />
-  <img src="public/badges/activity.svg" alt="Code::Stats activity badge example" width="360" />
-</p>
+## Examples
 
-👉 Want to see what the badges look like before adding one? Check out **[codestats-badge.vercel.app](https://codestats-badge.vercel.app/)** for live examples and an interactive way to build your own.
+Replace `kovdmm` with your Code::Stats username, or build a link in the [editor](https://codestats-badge-reloaded.vercel.app/editor).
 
-## 🚀 Features
+### Language card
 
-### XP Badge
-
-- Displays **total XP** from your Code::Stats profile
-- Shows your **top languages** by XP
-- Returns a **custom SVG** you can embed anywhere
-
-### Activity Badge
-
-- Displays **activity squares** for daily XP contributions
-- Returns a **custom SVG** you can embed anywhere
-
-## 📦 Usage
-
-Add a badge to your README (or anywhere that renders images) by pointing an `<img>` or Markdown image tag at the API, replacing `yourusername` with your Code::Stats username:
+![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/card?user=kovdmm&limit=6)
 
 ```md
-![Code::Stats](https://codestats-badge.vercel.app/api/code-stats?user=yourusername)
+![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/card?user=kovdmm&limit=6)
 ```
 
-For the activity badge:
+### Compact card
+
+![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/card?user=kovdmm&compact=true)
 
 ```md
-![Code::Stats Activity](https://codestats-badge.vercel.app/api/code-stats/activity?user=yourusername)
+![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/card?user=kovdmm&compact=true)
 ```
 
-> `/api/code-stats/badge` is a legacy alias of `/api/code-stats`. It still works and accepts the same parameters, but new badges should use `/api/code-stats`.
+### Single badge
 
-## 🎨 Customization
+![TypeScript](https://codestats-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=typescript)
 
-You can control the appearance of your badges using query parameters.
+```md
+![TypeScript](https://codestats-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=typescript)
+```
 
-### XP Badge
+### Flat badge
 
-- **Show/hide progress bar:**  
-  Use `showProgressBar=false` to hide the progress bar.
+![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/badge?user=kovdmm&height=20)
 
-  ```
-  /api/code-stats?user=yourusername&showProgressBar=false
-  ```
+```md
+![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/badge?user=kovdmm&height=20)
+```
 
-- **Display language XP instead of level:**  
-  Use `showLangXP=true` to show XP for each language instead of the level.
+### Language bar
 
-  ```
-  /api/code-stats?user=yourusername&showLangXP=true
-  ```
+![TypeScript](https://codestats-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=typescript&style=bar&width=846)
 
-- **Theme (light or dark):**  
-  Use `theme=light` for a light background, or `theme=dark` for a dark background (default is dark).
+```md
+![TypeScript](https://codestats-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=typescript&style=bar&width=846)
+```
 
-  ```
-  /api/code-stats?user=yourusername&theme=light
-  ```
+### Activity graph (sample data)
 
-- **Limit number of languages displayed:**  
-  Use `limit=` to set how many top languages to show (default is 6, max is 20).
+![Activity](public/activity-demo.svg)
 
-  ```
-  /api/code-stats?user=yourusername&limit=10
-  ```
+```md
+![Activity](https://codestats-badge-reloaded.vercel.app/api/activity?user=kovdmm)
+```
 
-- **Compact mode:**  
-  Use `compact=true` to display a simplified badge showing only total XP.
+## Parameters
 
-  ```
-  /api/code-stats?user=yourusername&compact=true
-  ```
+| Parameter         | Endpoint            | Meaning                                                                                                                                                                                                                            |
+| ----------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user`            | all                 | Code::Stats username (required)                                                                                                                                                                                                    |
+| `lang`            | card, badge         | one language, by name such as `typescript` or `C#` (case does not matter). Badge: its level (total if omitted). Card: only its row (ignores `limit`, not shown with `compact`)                                                     |
+| `width`           | all                 | image width in pixels, 50-2000. A wider card, bar or activity graph is stretched with the same text size; a narrower one is scaled down. `846` fills a GitHub profile README. Default: card 495, activity 621, badge fits its text |
+| `height`          | badge               | 16-60, default 28. `20` matches the usual flat badges. For this badge `width` widens the blocks and cannot be narrower than the text                                                                                               |
+| `style`           | badge               | `bar` draws a strip: language, progress to the next level, current level and XP                                                                                                                                                    |
+| `theme`           | card, activity, bar | `dark` (default), `light`, or `auto` to follow the viewer's dark/light setting                                                                                                                                                     |
+| `borderless`      | card, activity, bar | `true` hides the border                                                                                                                                                                                                            |
+| `limit`           | card                | languages shown, 1-30, default 6                                                                                                                                                                                                   |
+| `layout`          | card                | `rows` (default) or `grid` to show languages as two-column tiles                                                                                                                                                                   |
+| `compact`         | card                | `true` shows the header only                                                                                                                                                                                                       |
+| `showProgressBar` | card                | `false` hides the bars                                                                                                                                                                                                             |
+| `weekStart`       | activity            | `monday` puts Sunday in the bottom row; weeks start on Sunday by default                                                                                                                                                           |
 
-- **Borderless mode:**  
-  Use `borderless=true` to remove the badge's outer border for a cleaner look.
+Errors (unknown user, Code::Stats down) are returned as an SVG badge with status 200, because GitHub's image proxy does not show images from failed responses.
 
-  ```
-  /api/code-stats?user=yourusername&borderless=true
-  ```
+### Legacy URLs
 
-### Activity Badge
+The endpoints of the original project keep working and are rewritten in `vercel.json`:
 
-- **Theme (light or dark):**  
-  Use `theme=light` for a light background, or `theme=dark` for a dark background (default is dark).
+| Old                        | New             |
+| -------------------------- | --------------- |
+| `/api/code-stats`          | `/api/card`     |
+| `/api/code-stats/badge`    | `/api/card`     |
+| `/api/code-stats/activity` | `/api/activity` |
 
-  ```
-  /api/code-stats/activity?user=yourusername&theme=light
-  ```
+The activity graph now starts weeks on Sunday (`weekStart=monday` restores the old look), and `showLangXP` is no longer needed: every language row shows both its level and its XP.
 
-- **Borderless mode:**  
-  Use `borderless=true` to remove the badge's outer border for a cleaner look.
+## Local Development
 
-  ```
-  /api/code-stats/activity?user=yourusername&borderless=true
-  ```
+```sh
+yarn
+yarn dev # http://localhost:7998, set PORT to change it
+yarn ci # format, lint, typecheck and tests
+yarn format # fix formatting
+yarn lint:fix # fix automatically fixable lint issues
+```
 
-All of these options can be mixed and matched, and previewed live on the [examples site](https://codestats-badge.vercel.app/).
+## Layout
 
-## ⚠️ Errors
-
-If something goes wrong, both badges render a small error badge instead of a broken image, so you can see what to fix right in your README:
-
-| Message                     | Cause                                                       |
-| --------------------------- | ----------------------------------------------------------- |
-| `Invalid parameter: user`   | The `user` parameter is missing.                            |
-| `Invalid parameter: theme`  | `theme` is set to something other than `light` or `dark`.   |
-| `User not found`            | Code::Stats has no user with that username.                 |
-| `Code::Stats unavailable`   | The Code::Stats API could not be reached or returned an error. |
-
-Error badges use the requested theme when it is valid (dark otherwise). They are served with status `200`, because GitHub won't display images from error responses, and they are cached for only 60 seconds so the real badge comes back quickly once the problem is fixed. The message is also sent in the `X-Error` response header.
-
-## 📄 License
-
-This project is licensed under the GNU GPL v3. See [LICENSE](LICENSE) for details.
-
-## 🛠️ Contributing
-
-Looking to run this project locally or deploy your own instance? See [DEVELOPMENT.md](DEVELOPMENT.md).
+- `api/` - one Vercel function per image
+- `lib/` - Code::Stats API client and SVG rendering
+- `public/` - the site: landing page and editor

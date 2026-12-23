@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/api/code-stats", "destination": "/api/card" },
+    { "source": "/api/code-stats/badge", "destination": "/api/card" },
+    { "source": "/api/code-stats/activity", "destination": "/api/activity" }
+  ]
+}
