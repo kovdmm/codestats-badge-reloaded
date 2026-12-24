@@ -134,19 +134,19 @@
           const text = `![Code::Stats](${location.origin}${image(type, params, "YOUR_NAME")})`;
           const box = document.createElement("div");
           box.innerHTML =
-            '<h4></h4><div class="snippet"><code></code><button type="button" class="ghost">Copy</button></div>';
+            '<h4></h4><div class="snippet"><code></code><button type="button" class="ghost copy"><span>Copy</span><span>Copied</span><span>Copy failed</span></button></div>';
           box.querySelector("h4").textContent = name;
           box.querySelector("code").textContent = text;
           const button = box.querySelector("button");
           button.addEventListener("click", async () => {
             try {
               await navigator.clipboard.writeText(text);
-              button.textContent = "Copied";
+              button.dataset.state = "copied";
             } catch {
-              button.textContent = "Copy failed";
+              button.dataset.state = "failed";
             }
             setTimeout(() => {
-              button.textContent = "Copy";
+              delete button.dataset.state;
             }, 1500);
           });
           return box;

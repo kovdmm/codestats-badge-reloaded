@@ -105,7 +105,12 @@
             <label><input type="checkbox" id="light" /> View as GitHub light theme</label>
           </div>
           <p id="demo">This is the demo user kovdmm. Type your username to get your own link.</p>
-          <div class="snippet"><code id="markdown"></code><button type="button" id="copy">Copy</button></div>
+          <div class="snippet">
+            <code id="markdown"></code
+            ><button type="button" class="copy" id="copy">
+              <span>Copy</span><span>Copied</span><span>Copy failed</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -179,14 +184,15 @@
       form.addEventListener("submit", (e) => e.preventDefault());
 
       $("copy").addEventListener("click", async (e) => {
+        const button = e.currentTarget;
         try {
           await navigator.clipboard.writeText($("markdown").textContent);
-          e.target.textContent = "Copied";
+          button.dataset.state = "copied";
         } catch {
-          e.target.textContent = "Copy failed";
+          button.dataset.state = "failed";
         }
         setTimeout(() => {
-          e.target.textContent = "Copy";
+          delete button.dataset.state;
         }, 1500);
       });
       // The landing page passes the chosen name and style in the address

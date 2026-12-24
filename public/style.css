@@ -80,6 +80,21 @@ button,
   white-space: nowrap;
 }
 
+/* All labels share one cell, so the button is always as wide as the longest of them */
+.copy {
+  display: inline-grid;
+  justify-items: center;
+  span {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  &:not([data-state]) span:nth-child(1),
+  &[data-state="copied"] span:nth-child(2),
+  &[data-state="failed"] span:nth-child(3) {
+    visibility: visible;
+  }
+}
+
 /* Editor page */
 #editor {
   padding-top: 16px;
