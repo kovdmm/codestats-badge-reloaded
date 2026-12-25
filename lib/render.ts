@@ -1,4 +1,5 @@
 import { formatNumber, stat, xpToNext, type CodeStatsUser, type Stat } from "./codestats.js";
+import { langColor } from "./langColors.js";
 import { clamp, roundTo } from "./math.js";
 
 export interface CommonOptions {
@@ -12,7 +13,7 @@ export interface CardOptions extends CommonOptions {
   lang?: string | null;
   compact?: boolean;
   progressBar?: boolean;
-  layout?: "rows" | "grid";
+  layout?: "rows" | "grid" | "compact-bar";
 }
 
 export interface ActivityOptions extends CommonOptions {
@@ -155,6 +156,57 @@ ${row(label, s, 13, t, width)}
 }
 
 /**
+ * Renders the compact-bar card: a title, one bar split by language shares and two columns of languages.
+ * Shares are counted from the XP of the shown languages only.
+ * @param user The user name for the title
+ * @param languages Languages to show: display name and XP, sorted, already limited
+ * @param options Rendering options for the card
+ * @returns An SVG string representing the card
+ */
+function compactBar(user: string, languages: [name: string, xp: number][], options: CardOptions): string {
+  const { theme, borderless } = options;
+  const t = palette(theme);
+  const shown = sized(495, options.width);
+  const width = Math.max(495, shown);
+  const inner = width - 50;
+  const sum = languages.reduce((total, [, xp]) => total + xp, 0);
+  const share = (xp: number) => (sum > 0 ? xp / sum : 0);
+  const perColumn = Math.ceil(languages.length / 2);
+  const height = 80 + perColumn * 25 + 10;
+
+  let x = 0;
+  const segments = languages
+    .map(([name, xp]) => {
+      const w = roundTo(share(xp) * inner, 2);
+      const rect = `<rect x="${roundTo(25 + x, 2)}" y="55" width="${w}" height="8" fill="${langColor(name)}"/>`;
+      x += w;
+      return rect;
+    })
+    .join("\n");
+
+  const items = languages
+    .map(([name, xp], i) => {
+      const column = Math.floor(i / perColumn);
+      const cx = 25 + column * (inner / 2);
+      const y = 80 + (i % perColumn) * 25;
+      return `<circle cx="${roundTo(cx + 5, 2)}" cy="${y + 6}" r="5" fill="${langColor(name)}"/>
+<text x="${roundTo(cx + 15, 2)}" y="${y + 10}" fill="${t.text}" font-size="12">${esc(cut(name, 18))} ${roundTo(share(xp) * 100, 1).toFixed(1)}%</text>`;
+    })
+    .join("\n");
+
+  return `${open(width, height, shown)}>${autoStyle(theme)}
+<clipPath id="bar"><rect x="25" y="55" width="${inner}" height="8" rx="4"/></clipPath>
+${frame(width, height, t, borderless)}
+<text x="25" y="35" fill="${t.title}" font-size="18" font-weight="bold">${esc(cut(user, 24))}: top languages</text>
+<rect x="25" y="55" width="${inner}" height="8" rx="4" fill="${t.track}"/>
+<g clip-path="url(#bar)">
+${segments}
+</g>
+${items}
+</svg>`;
+}
+
+/**
  * Renders a Code::Stats card with the total level and the top languages.
  * @param data The Code::Stats user data
  * @param languages Languages to list, already sorted and limited
@@ -163,6 +215,7 @@ ${row(label, s, 13, t, width)}
  */
 export function card(data: CodeStatsUser, languages: [name: string, xp: number][], options: CardOptions = {}): string {
   const { theme, borderless, compact, progressBar = true, layout = "rows" } = options;
+  if (layout === "compact-bar") return compactBar(data.user, languages, options);
   const t = palette(theme);
   const total = stat(data.total_xp);
   const gridRows = Math.ceil(languages.length / 2);

@@ -20,6 +20,14 @@ Replace `kovdmm` with your Code::Stats username, or build a link in the [editor]
 ![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/card?user=kovdmm&limit=6)
 ```
 
+### Compact bar card
+
+![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/card?user=kovdmm&layout=compact-bar&limit=6)
+
+```md
+![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/card?user=kovdmm&layout=compact-bar&limit=6)
+```
+
 ### Compact card
 
 ![Code::Stats](https://codestats-badge-reloaded.vercel.app/api/card?user=kovdmm&compact=true)
@@ -72,7 +80,7 @@ Replace `kovdmm` with your Code::Stats username, or build a link in the [editor]
 | `theme`           | card, activity, bar | `dark` (default), `light`, or `auto` to follow the viewer's dark/light setting                                                                                                                                                     |
 | `borderless`      | card, activity, bar | `true` hides the border                                                                                                                                                                                                            |
 | `limit`           | card                | languages shown, 1-30, default 6                                                                                                                                                                                                   |
-| `layout`          | card                | `rows` (default) or `grid` to show languages as two-column tiles                                                                                                                                                                   |
+| `layout`          | card                | `rows` (default), `grid` for two-column tiles, or `compact-bar` for one bar split by language XP with two columns of percentages (`limit` defaults to 6 and is capped at 10; shares are counted from the shown languages)          |
 | `compact`         | card                | `true` shows the header only                                                                                                                                                                                                       |
 | `showProgressBar` | card                | `false` hides the bars                                                                                                                                                                                                             |
 | `weekStart`       | activity            | `monday` puts Sunday in the bottom row; weeks start on Sunday by default                                                                                                                                                           |

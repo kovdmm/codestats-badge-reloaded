@@ -65,6 +65,7 @@
             >Layout<select name="layout">
               <option value="rows">Rows with bars</option>
               <option value="grid">Language tiles</option>
+              <option value="compact-bar">Compact bar (up to 10 languages)</option>
             </select></label
           >
           <label data-for="card activity badge bar"
@@ -154,7 +155,7 @@
         if (type === "activity" && form.weekStart.value === "monday") p.weekStart = "monday";
         if (type === "card") {
           if (!p.lang && form.limit.value && form.limit.value !== "6") p.limit = form.limit.value;
-          if (form.layout.value === "grid") p.layout = "grid";
+          if (form.layout.value !== "rows") p.layout = form.layout.value;
           if (form.compact.checked) p.compact = "true";
           if (form.nobar.checked) p.showProgressBar = "false";
         }
