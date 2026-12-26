@@ -357,6 +357,7 @@ section {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   width: 100%;
   h3 {
@@ -366,6 +367,8 @@ section {
 .title code,
 .lead code {
   flex: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: #a78bfa;
   font-size: 11px;
   padding: 2px 8px;
@@ -394,6 +397,19 @@ footer {
   font-size: 13px;
   a {
     color: #e6e6e6;
+  }
+}
+
+@media (max-width: 1100px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Pair-mates differ in height: centre the preview, keep buttons aligned */
+    .panel:not(:last-child) img {
+      margin-block: auto;
+    }
+    a.button {
+      margin-top: 0;
+    }
   }
 }
 
