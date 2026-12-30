@@ -11,7 +11,7 @@
     <link rel="icon" href="/logo.svg" />
     <link rel="stylesheet" href="/style.css" />
   </head>
-  <body class="landing">
+  <body class="landing" data-name="Code::Stats" data-demo-user="kovdmm" data-demo-lang="typescript">
     <header class="topbar">
       <nav>
         <a class="brand" href="/"
@@ -92,66 +92,6 @@
       >
     </footer>
 
-    <script>
-      // A language bar is the badge endpoint with a style
-      const image = (type, params, user = "kovdmm") =>
-        `/api/${type === "bar" ? "badge" : type}?${new URLSearchParams({ user, ...params, ...(type === "bar" && { style: "bar" }) })}`;
-
-      const VARIANTS = [
-        ["Language card", "?limit=6", "card", { limit: 6 }],
-        ["Language tiles", "?layout=grid", "card", { limit: 6, layout: "grid" }],
-        ["Language percentages", "?layout=compact-bar", "card", { limit: 8, layout: "compact-bar" }],
-        ["Language bar", "?style=bar", "bar", { lang: "typescript" }],
-        ["Single badge", "?lang=typescript", "badge", { lang: "typescript" }],
-        ["Compact card", "?compact=true", "card", { compact: "true" }],
-        ["Activity graph (sample data)", "/api/activity", "activity", {}],
-      ];
-
-      document.getElementById("gallery").replaceChildren(
-        ...VARIANTS.map(([name, chip, type, params]) => {
-          const box = document.createElement("div");
-          box.className = "panel";
-          box.innerHTML =
-            '<div class="title"><h3></h3><code></code></div><img loading="lazy"><a class="button ghost">Use this</a>';
-          box.querySelector("h3").textContent = name;
-          box.querySelector("code").textContent = chip;
-          Object.assign(box.querySelector("img"), {
-            src: type === "activity" ? "/activity-demo.svg" : image(type, params),
-            alt: `${name} example`,
-          });
-          const { showProgressBar, ...rest } = params;
-          box.querySelector("a").href =
-            `/editor?${new URLSearchParams({ type, ...rest, ...(showProgressBar && { nobar: "true" }) })}`;
-          return box;
-        }),
-      );
-
-      document.getElementById("snippets").replaceChildren(
-        ...[
-          ["Language card", "card", {}],
-          ["Activity graph", "activity", {}],
-        ].map(([name, type, params]) => {
-          const text = `![Code::Stats](${location.origin}${image(type, params, "YOUR_NAME")})`;
-          const box = document.createElement("div");
-          box.innerHTML =
-            '<h4></h4><div class="snippet"><code></code><button type="button" class="ghost copy"><span>Copy</span><span>Copied</span><span>Copy failed</span></button></div>';
-          box.querySelector("h4").textContent = name;
-          box.querySelector("code").textContent = text;
-          const button = box.querySelector("button");
-          button.addEventListener("click", async () => {
-            try {
-              await navigator.clipboard.writeText(text);
-              button.dataset.state = "copied";
-            } catch {
-              button.dataset.state = "failed";
-            }
-            setTimeout(() => {
-              delete button.dataset.state;
-            }, 1500);
-          });
-          return box;
-        }),
-      );
-    </script>
+    <script src="/landing.js"></script>
   </body>
 </html>

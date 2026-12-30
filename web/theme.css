@@ -1,0 +1,16 @@
+/* Colors of the Code::Stats site: everything in style.css that is not neutral */
+:root {
+  --accent: #60a5fa;
+  --accent-solid: #3b82f6;
+  --accent-note: #f472b6;
+  --page-bg: #09090b;
+  --accent-solid-20: #3b82f633;
+  --gradient-text: linear-gradient(135deg, #60a5fa 0%, #a78bfa 55%, #f472b6 100%);
+  --accent-solid-40: #3b82f666;
+  --accent-solid-12: #3b82f61f;
+  --accent-2: #a78bfa;
+  --accent-solid-18: #3b82f62e;
+  --accent-note-40: #f472b666;
+  --gradient-button: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  --accent-glow: #60a5fa40;
+}

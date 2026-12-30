@@ -8,7 +8,7 @@
     <link rel="icon" href="/logo.svg" />
     <link rel="stylesheet" href="/style.css" />
   </head>
-  <body>
+  <body data-name="Code::Stats" data-demo-user="kovdmm">
     <header class="topbar">
       <nav>
         <a class="brand" href="/"
@@ -116,94 +116,6 @@
       </div>
     </section>
 
-    <script>
-      const form = document.getElementById("form");
-      const $ = (id) => document.getElementById(id);
-      const DEMO = "kovdmm";
-      const user = () => form.user.value.trim() || DEMO;
-      // A language bar is the badge endpoint with a style
-      const path = (type, params) =>
-        `/api/${type === "bar" ? "badge" : type}?${new URLSearchParams({ user: user(), ...params, ...(type === "bar" && { style: "bar" }) })}`;
-
-      // Errors arrive as a picture with status 200, so the text has to be read to explain them on the page
-      let checked;
-      async function checkUser(url) {
-        checked = url;
-        const svg = await fetch(url)
-          .then((r) => r.text())
-          .catch(() => "");
-        if (checked === url) $("missing").hidden = !svg.includes("User not found");
-      }
-
-      function update() {
-        const type = form.type.value;
-        for (const el of form.querySelectorAll("[data-for]")) el.hidden = !el.dataset.for.split(" ").includes(type);
-        // one chosen language leaves nothing to count
-        if (type === "card" && form.lang.value.trim()) form.limit.parentElement.hidden = true;
-        $("auto-note").hidden = type === "badge" || form.theme.value !== "auto";
-        const p = {};
-        if (type !== "activity" && form.lang.value.trim()) p.lang = form.lang.value.trim();
-        form.width.disabled = form.full.checked;
-        if (form.full.checked) p.width = "846";
-        else if (form.width.value) p.width = form.width.value;
-        form.width.placeholder = { card: "495", activity: "621", badge: "auto", bar: "495" }[type];
-        if (type === "badge" && form.height.value) p.height = form.height.value;
-        if (type !== "badge") {
-          if (form.theme.value !== "dark") p.theme = form.theme.value; // no parameter means dark
-          if (form.borderless.checked) p.borderless = "true";
-        }
-        if (type === "activity" && form.weekStart.value === "monday") p.weekStart = "monday";
-        if (type === "card") {
-          if (!p.lang && form.limit.value && form.limit.value !== "6") p.limit = form.limit.value;
-          if (form.layout.value !== "rows") p.layout = form.layout.value;
-          if (form.compact.checked) p.compact = "true";
-          if (form.nobar.checked) p.showProgressBar = "false";
-        }
-        const url = path(type, p);
-        $("size").textContent = "";
-        $("readme-head").textContent = `${user()} / README.md`;
-        $("demo").hidden = Boolean(form.user.value.trim());
-        $("preview").src = url;
-        checkUser(url);
-        $("markdown").textContent = `![Code::Stats](${location.origin}${url})`;
-      }
-
-      $("preview").addEventListener("load", (e) => {
-        const { naturalWidth: w, naturalHeight: h, clientWidth } = e.target;
-        $("size").textContent = `${w} × ${h} px${clientWidth < w ? ", shrunk to fit the column as on GitHub" : ""}`;
-      });
-
-      $("light").addEventListener("change", (e) => $("readme").classList.toggle("light", e.target.checked));
-
-      $("retry").addEventListener("click", update);
-
-      let timer;
-      form.addEventListener("input", (e) => {
-        clearTimeout(timer);
-        timer = setTimeout(update, 500);
-      });
-      form.addEventListener("submit", (e) => e.preventDefault());
-
-      $("copy").addEventListener("click", async (e) => {
-        const button = e.currentTarget;
-        try {
-          await navigator.clipboard.writeText($("markdown").textContent);
-          button.dataset.state = "copied";
-        } catch {
-          button.dataset.state = "failed";
-        }
-        setTimeout(() => {
-          delete button.dataset.state;
-        }, 1500);
-      });
-      // The landing page passes the chosen name and style in the address
-      for (const [name, value] of new URLSearchParams(location.search)) {
-        const field = form.elements[name];
-        if (!field) continue;
-        if (field.type === "checkbox") field.checked = value === "true";
-        else field.value = value;
-      }
-      update();
-    </script>
+    <script src="/editor.js"></script>
   </body>
 </html>

@@ -9,14 +9,15 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "tsx watch dev.ts",
+    "build": "badges-web --theme web/theme.css --out public",
+    "dev": "pnpm build && tsx watch dev.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "tsx --test test/render.test.ts",
+    "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "ci": "yarn format:check && yarn lint && yarn typecheck && yarn test"
+    "ci": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
