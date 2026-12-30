@@ -1,18 +1,4 @@
-import { badge } from "./render.js";
+import { svgResponse as respond } from "badges-core";
 
-export const svgResponse = async (render: () => Promise<string>): Promise<Response> => {
-  let body: string;
-  let cache = "public, max-age=1800, s-maxage=1800";
-
-  try {
-    body = await render();
-  } catch (e) {
-    const message = e instanceof Error ? e.message : "Unknown error";
-    body = badge("Code::Stats", message, "red");
-    cache = "no-store";
-  }
-
-  return new Response(body, {
-    headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": cache },
-  });
-};
+/** Answers with the image, or with an error badge named after the data source */
+export const svgResponse = (render: () => Promise<string>): Promise<Response> => respond(render, "Code::Stats");

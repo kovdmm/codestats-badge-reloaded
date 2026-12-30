@@ -1,4 +1,4 @@
-import { clamp } from "./math.js";
+import { clamp } from "badges-core";
 
 export interface CodeStatsUser {
   user: string;

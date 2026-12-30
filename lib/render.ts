@@ -1,6 +1,5 @@
 import { formatNumber, stat, xpToNext, type CodeStatsUser, type Stat } from "./codestats.js";
-import { langColor } from "./langColors.js";
-import { clamp, roundTo } from "./math.js";
+import { clamp, langColor, roundTo } from "badges-core";
 
 export interface CommonOptions {
   theme?: string | null;

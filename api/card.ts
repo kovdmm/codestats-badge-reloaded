@@ -1,5 +1,5 @@
 import { findLanguage, getUser, topLanguages } from "../lib/codestats.js";
-import { clamp } from "../lib/math.js";
+import { clamp } from "badges-core";
 import { card } from "../lib/render.js";
 import { svgResponse } from "../lib/svgResponse.js";
 
