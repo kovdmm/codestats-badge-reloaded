@@ -1,0 +1,12 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: public, max-age=1800, s-maxage=1800
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 36" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="846" height="36"><style>@media (prefers-color-scheme:dark){[fill="#ffffff"]{fill:#0d1117}[stroke="#d0d7de"]{stroke:#30363d}[fill="#0969da"]{fill:#58a6ff}[fill="#24292f"]{fill:#c9d1d9}[fill="#57606a"]{fill:#8b949e}[fill="#d0d7de"]{fill:#30363d}[fill="#0969da"]{fill:#58a6ff}[fill="#8bc34a"]{fill:#4caf50}[fill="#eeeeeeec"]{fill:#44444444}}</style>
+<rect x="0.5" y="0.5" width="845" height="35" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+<text x="20" y="22" fill="#24292f" font-size="13">Total</text>
+<rect x="140" y="13" width="501" height="10" rx="5" fill="#d0d7de"/>
+<rect x="140" y="13" width="388" height="10" rx="5" fill="#0969da"/>
+<text x="656" y="22" fill="#24292f" font-size="12">Level 27</text>
+<text x="826" y="22" fill="#57606a" font-size="12" text-anchor="end">1,234,567 XP</text>
+</svg>

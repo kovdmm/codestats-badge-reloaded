@@ -1,0 +1,30 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: public, max-age=1800, s-maxage=1800
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 165" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="846" height="165"><style>@media (prefers-color-scheme:dark){[fill="#ffffff"]{fill:#0d1117}[stroke="#d0d7de"]{stroke:#30363d}[fill="#0969da"]{fill:#58a6ff}[fill="#24292f"]{fill:#c9d1d9}[fill="#57606a"]{fill:#8b949e}[fill="#d0d7de"]{fill:#30363d}[fill="#0969da"]{fill:#58a6ff}[fill="#8bc34a"]{fill:#4caf50}[fill="#eeeeeeec"]{fill:#44444444}}</style>
+<clipPath id="bar"><rect x="25" y="55" width="796" height="8" rx="4"/></clipPath>
+<rect x="0.5" y="0.5" width="845" height="164" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+<text x="25" y="35" fill="#0969da" font-size="18" font-weight="bold">kovdmm: top languages</text>
+<rect x="25" y="55" width="796" height="8" rx="4" fill="#d0d7de"/>
+<g clip-path="url(#bar)">
+<rect x="25" y="55" width="386.86" height="8" fill="#3178c6"/>
+<rect x="411.86" y="55" width="193.43" height="8" fill="#dea584"/>
+<rect x="605.29" y="55" width="96.71" height="8" fill="#178600"/>
+<rect x="702" y="55" width="58.03" height="8" fill="#6e7681"/>
+<rect x="760.03" y="55" width="38.69" height="8" fill="#3572a5"/>
+<rect x="798.72" y="55" width="22.29" height="8" fill="#083fa1"/>
+</g>
+<circle cx="30" cy="86" r="5" fill="#3178c6"/>
+<text x="40" y="90" fill="#24292f" font-size="12">TypeScript 48.6%</text>
+<circle cx="30" cy="111" r="5" fill="#dea584"/>
+<text x="40" y="115" fill="#24292f" font-size="12">Rust 24.3%</text>
+<circle cx="30" cy="136" r="5" fill="#178600"/>
+<text x="40" y="140" fill="#24292f" font-size="12">C# 12.2%</text>
+<circle cx="428" cy="86" r="5" fill="#6e7681"/>
+<text x="438" y="90" fill="#24292f" font-size="12">&#60;unknown&#62; 7.3%</text>
+<circle cx="428" cy="111" r="5" fill="#3572a5"/>
+<text x="438" y="115" fill="#24292f" font-size="12">Python 4.9%</text>
+<circle cx="428" cy="136" r="5" fill="#083fa1"/>
+<text x="438" y="140" fill="#24292f" font-size="12">Markdown 2.8%</text>
+</svg>

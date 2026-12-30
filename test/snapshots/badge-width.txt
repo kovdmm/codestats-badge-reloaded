@@ -1,0 +1,11 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: public, max-age=1800, s-maxage=1800
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 421 40" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="421" height="40" font-size="17.1" font-weight="bold">
+<rect width="421" height="40" rx="6" fill="#24292f"/>
+<rect x="146" width="275" height="40" rx="6" fill="#0969da"/>
+<rect x="146" width="6" height="40" fill="#0969da"/>
+<text x="73" y="26" fill="#ffffff" text-anchor="middle">Code::Stats</text>
+<text x="283.5" y="26" fill="#ffffff" text-anchor="middle">Level 27 · 1,234,567 XP</text>
+</svg>

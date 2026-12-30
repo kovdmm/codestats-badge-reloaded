@@ -1,0 +1,11 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: public, max-age=1800, s-maxage=1800
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 72" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="495" height="72">
+<rect x="0.5" y="0.5" width="494" height="71" rx="6" fill="#0d1117" stroke="#30363d"/>
+<text x="20" y="32" fill="#58a6ff" font-size="18" font-weight="bold">kovdmm on Code::Stats</text>
+<text x="20" y="55" fill="#8b949e" font-size="13"><tspan fill="#c9d1d9" font-weight="bold">Level 27</tspan> · 1,234,567 XP · 19,833 XP to next level</text>
+
+
+</svg>

@@ -1,0 +1,11 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: no-store
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 28" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="228" height="28" font-size="12" font-weight="bold">
+<rect width="228" height="28" rx="4" fill="#24292f"/>
+<rect x="103" width="125" height="28" rx="4" fill="#b1361e"/>
+<rect x="103" width="4" height="28" fill="#b1361e"/>
+<text x="51.5" y="18" fill="#ffffff" text-anchor="middle">Code::Stats</text>
+<text x="165.5" y="18" fill="#ffffff" text-anchor="middle">User not found</text>
+</svg>
