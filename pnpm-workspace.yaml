@@ -1,0 +1,5 @@
+# esbuild (used by tsx) has an install script; allow it so that frozen installs do not stop on it
+allowBuilds:
+  esbuild: true
+onlyBuiltDependencies:
+  - esbuild

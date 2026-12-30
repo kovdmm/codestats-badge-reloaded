@@ -102,11 +102,11 @@ The activity graph now starts weeks on Sunday (`weekStart=monday` restores the o
 ## Local Development
 
 ```sh
-yarn
-yarn dev # http://localhost:7998, set PORT to change it
-yarn ci # format, lint, typecheck and tests
-yarn format # fix formatting
-yarn lint:fix # fix automatically fixable lint issues
+pnpm install
+pnpm dev # http://localhost:7998, set PORT to change it
+pnpm run ci # format, lint, typecheck and tests
+pnpm format # fix formatting
+pnpm lint:fix # fix automatically fixable lint issues
 ```
 
 ## Layout
@@ -114,3 +114,7 @@ yarn lint:fix # fix automatically fixable lint issues
 - `api/` - one Vercel function per image
 - `lib/` - Code::Stats API client and SVG rendering
 - `public/` - the site: landing page and editor
+
+## Shared code
+
+Drawing of the images, the page styles and the editor/landing scripts live in [badges-core](https://github.com/kovdmm/badges-core) and are installed from a Git tag (see `package.json`). Colors of this site are in `web/theme.css`; `pnpm build` writes `public/style.css`, `public/editor.js` and `public/landing.js` (`pnpm dev` does it for you). To work on both at once see the README of badges-core.
