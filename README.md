@@ -60,7 +60,7 @@ Replace `kovdmm` with your Code::Stats username, or build a link in the [editor]
 ![TypeScript](https://codestats-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=typescript&style=bar&width=846)
 ```
 
-### Activity graph (sample data)
+### Activity graph (example: kovdmm activity)
 
 ![Activity](public/activity-demo.svg)
 
