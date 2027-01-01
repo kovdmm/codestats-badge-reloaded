@@ -41,6 +41,10 @@ form#form {
       text-transform: uppercase;
     }
   }
+  /* the hint makes Theme taller than its neighbours: keep the selects of the row level at the top */
+  .group.look {
+    align-items: start;
+  }
   /* the hint sits right under its select and hides together with it */
   .field {
     display: grid;
