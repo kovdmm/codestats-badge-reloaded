@@ -4,3 +4,4 @@ node_modules/
 public/style.css
 public/editor.js
 public/landing.js
+public/footer.js

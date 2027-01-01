@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       badges-core:
-        specifier: git+https://github.com/kovdmm/badges-core.git#v0.1.0
-        version: git+https://github.com/kovdmm/badges-core.git#9f30232a20e49566a2b20bec1027d609116c9702
+        specifier: git+https://github.com/kovdmm/badges-core.git#v0.2.0
+        version: https://codeload.github.com/kovdmm/badges-core/tar.gz/0889cc8459c7e6bed94e0ae4d7644e2b56697c5e
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -365,9 +365,9 @@ packages:
   ajv@6.15.1:
     resolution: {integrity: sha512-mKs4JNcB+u0Oc33E0AWfBgLCy4SCWKhJHBgpwxem9SwAR4x7AOPWdz/3qhAOQdyNMDMgyE6TttQD7uacwzYj3w==}
 
-  badges-core@git+https://github.com/kovdmm/badges-core.git#9f30232a20e49566a2b20bec1027d609116c9702:
-    resolution: {commit: 9f30232a20e49566a2b20bec1027d609116c9702, repo: https://github.com/kovdmm/badges-core.git, type: git}
-    version: 0.1.0
+  badges-core@https://codeload.github.com/kovdmm/badges-core/tar.gz/0889cc8459c7e6bed94e0ae4d7644e2b56697c5e:
+    resolution: {gitHosted: true, integrity: sha512-Hbl6UGXOCsahVRd+ulI5pAO2VuhYrWKbz0g3EhB+MwY5oD6vWB2DKoyAR+wVsG6Z5foZy0iELeZLJmYYqAxchA==, tarball: https://codeload.github.com/kovdmm/badges-core/tar.gz/0889cc8459c7e6bed94e0ae4d7644e2b56697c5e}
+    version: 0.2.0
     engines: {node: '>=24'}
     hasBin: true
 
@@ -924,7 +924,7 @@ snapshots:
       json-schema-traverse: 0.4.1
       uri-js: 4.4.1
 
-  badges-core@git+https://github.com/kovdmm/badges-core.git#9f30232a20e49566a2b20bec1027d609116c9702: {}
+  badges-core@https://codeload.github.com/kovdmm/badges-core/tar.gz/0889cc8459c7e6bed94e0ae4d7644e2b56697c5e: {}
 
   balanced-match@4.0.4: {}
 

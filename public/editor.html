@@ -8,7 +8,13 @@
     <link rel="icon" href="/logo.svg" />
     <link rel="stylesheet" href="/style.css" />
   </head>
-  <body data-name="Code::Stats" data-demo-user="kovdmm">
+  <body
+    data-site-url="https://codestats-badge-reloaded.vercel.app"
+    data-profile-url="https://codestats.net/users/{user}"
+    data-source-url="https://codestats.net/"
+    data-name="Code::Stats"
+    data-demo-user="kovdmm"
+  >
     <header class="topbar">
       <nav>
         <a class="brand" href="/"
@@ -56,6 +62,15 @@
               <option value="monday">Monday</option>
             </select></label
           >
+          <label data-for="activity"
+            >Color<select name="color">
+              <option value="blue" selected>Blue</option>
+              <option value="green">Green</option>
+              <option value="purple">Purple</option>
+              <option value="orange">Orange</option>
+              <option value="red">Red</option>
+            </select></label
+          >
           <p class="note" id="auto-note">
             Auto follows the viewer’s browser, not necessarily the theme they picked on GitHub. The two can differ,
             although people who like dark tend to have it on in both. For a fixed look, choose Dark or Light.
@@ -82,6 +97,14 @@
               <option value="20"></option>
               <option value="28"></option></datalist
           ></label>
+          <label
+            >Link to<select name="link">
+              <option value="site">This site</option>
+              <option value="profile">Profile</option>
+              <option value="source"></option>
+              <option value="none">No link</option>
+            </select></label
+          >
           <label class="check" data-for="card activity badge bar"
             ><input type="checkbox" name="full" /> Full README width</label
           >
@@ -108,7 +131,13 @@
           <p id="demo">This is the demo user kovdmm. Type your username to get your own link.</p>
           <div class="snippet">
             <code id="markdown"></code
-            ><button type="button" class="copy" id="copy">
+            ><button type="button" class="copy" data-from="markdown">
+              <span>Copy</span><span>Copied</span><span>Copy failed</span>
+            </button>
+          </div>
+          <div class="snippet">
+            <code id="html"></code
+            ><button type="button" class="copy" data-from="html">
               <span>Copy</span><span>Copied</span><span>Copy failed</span>
             </button>
           </div>
@@ -117,5 +146,6 @@
     </section>
 
     <script src="/editor.js"></script>
+    <script src="/footer.js"></script>
   </body>
 </html>

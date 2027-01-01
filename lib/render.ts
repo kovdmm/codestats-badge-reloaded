@@ -1,9 +1,12 @@
 import {
   activity as drawActivity,
   activityDays,
+  activityLevels,
+  activityTheme,
   badge as drawBadge,
   card as drawCard,
   cut,
+  langColor,
   palette,
   shares,
   strip,
@@ -28,30 +31,26 @@ const THEME = {
   dark: {
     bg: "#0d1117",
     border: "#30363d",
-    title: "#58a6ff",
     text: "#c9d1d9",
     muted: "#8b949e",
-    track: "#30363d",
-    accent: "#58a6ff",
-    square: "#4caf50",
+    track: "#21262d",
     empty: "#44444444",
   },
   light: {
     bg: "#ffffff",
     border: "#d0d7de",
-    title: "#0969da",
     text: "#24292f",
     muted: "#57606a",
-    track: "#d0d7de",
-    accent: "#0969da",
-    square: "#8bc34a",
+    track: "#eaeef2",
     empty: "#eeeeeeec",
   },
 } satisfies Theme;
 const BADGE_COLORS: Record<string, string> = { blue: "#0969da", red: "#b1361e" };
+/** Color of the activity squares when `color` is missing or unknown */
+const ACTIVITY_COLOR = "blue";
 const PILL = "#0969da";
 
-/** Where this site differs from the others: narrower bars, long names cut, a bar for the total under the header */
+/** Where this site differs from the others: thin bars, long names cut, a bar for the total under the header */
 const LOOK: Look = {
   theme: THEME,
   trackWidth: 150,
@@ -59,24 +58,27 @@ const LOOK: Look = {
   gridLabelMax: 14,
   rowsTop: (progressBar) => (progressBar ? 94 : 78),
   gridTop: 94,
+  barHeight: 6,
+  totalHeight: 6,
 };
 
-/** One language as a card entry; `accent` is the bar color of the theme being drawn */
-const entry = (label: string, s: Stat, accent: string): Entry => ({
+/** One language as a card entry; the bar is in the color of the language, the total's bar has `neutral` */
+const entry = (label: string, s: Stat, barColor: string): Entry => ({
   label,
   level: `Level ${s.level}`,
   value: `${formatNumber(s.xp)} XP`,
   progress: s.progress,
-  barColor: accent,
+  barColor,
   pillColor: PILL,
 });
 
 /**
  * Renders a one-line strip: language, progress to the next level, level and XP.
  * @param label The name for the strip (a language or "Total")
+ * @param language False for the total, which has a neutral bar instead of a language color
  */
-export const bar = (label: string, s: Stat, options: CommonOptions = {}): string =>
-  strip(entry(label, s, palette(options.theme, THEME).accent), LOOK, options);
+export const bar = (label: string, s: Stat, options: CommonOptions = {}, language = true): string =>
+  strip(entry(label, s, language ? langColor(label) : palette(options.theme, THEME).muted), LOOK, options);
 
 /**
  * Renders a Code::Stats card with the total level and the top languages.
@@ -87,25 +89,22 @@ export function card(data: CodeStatsUser, languages: [name: string, xp: number][
   const { layout = "rows" } = options;
   const t = palette(options.theme, THEME);
   if (layout === "compact-bar")
-    return shares({ title: `${cut(data.user, 24)}: top languages`, titleFill: t.title, languages }, LOOK, options);
+    return shares({ title: `${cut(data.user, 24)}: top languages`, titleFill: t.text, languages }, LOOK, options);
   const total = stat(data.total_xp);
   return drawCard(
     {
       title: `${cut(data.user, 28)} on Code::Stats`,
-      titleFill: t.title,
+      titleFill: t.text,
       lead: `Level ${total.level}`,
       leadFill: t.text,
       summary: `${formatNumber(total.xp)} XP · ${formatNumber(xpToNext(total))} XP to next level`,
-      total: { progress: total.progress, fill: t.accent },
-      entries: languages.map(([name, xp]) => entry(name, stat(xp), t.accent)),
+      total: { progress: total.progress, fill: t.muted },
+      entries: languages.map(([name, xp]) => entry(name, stat(xp), langColor(name))),
     },
     LOOK,
     { ...options, layout },
   );
 }
-
-/** Opacity of a day's square by activity quartile, as in the original badge */
-const OPACITIES = [0.3, 0.55, 0.8, 1];
 
 /** The XP values that split non-zero days into four levels */
 export function quartiles(values: number[]): [number, number, number] {
@@ -122,23 +121,28 @@ export const activityLevel = (xp: number, [q1, q2, q3]: [number, number, number]
  * @param data The Code::Stats user data
  */
 export function activity(data: CodeStatsUser, options: ActivityOptions = {}): string {
-  const t = palette(options.theme, THEME);
+  const theme = activityTheme(THEME, options.color, ACTIVITY_COLOR);
+  const t = palette(options.theme, theme);
+  const levelFills = activityLevels(t);
   const daily = activityDays(options).map((day): [day: string, xp: number] => [day, data.dates[day] ?? 0]);
   // levels are relative to the days that are drawn
   const levels = quartiles(daily.map(([, xp]) => xp));
   const total = daily.reduce((sum, [, xp]) => sum + xp, 0);
   const days = daily.filter(([, xp]) => xp > 0).length;
   const cells = daily.map(([day, xp]) => ({
-    paint: xp > 0 ? `fill="${t.square}" fill-opacity="${OPACITIES[activityLevel(xp, levels)]}"` : `fill="${t.empty}"`,
+    paint: `fill="${xp > 0 ? levelFills[activityLevel(xp, levels)] : t.empty}"`,
     tip: `${day}: ${formatNumber(xp)} XP`,
   }));
   return drawActivity(
     {
-      title: `${cut(data.user, 28)}: ${formatNumber(total)} XP on ${days} days in the last year`,
-      titleFill: t.title,
+      title: `${cut(data.user, 28)} activity on Code::Stats`,
+      titleFill: t.text,
+      lead: `${formatNumber(total)} XP`,
+      leadFill: t.text,
+      summary: `${days} active ${days === 1 ? "day" : "days"} in the last year`,
       cells,
     },
-    THEME,
+    theme,
     options,
   );
 }
