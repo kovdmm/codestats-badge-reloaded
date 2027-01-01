@@ -2,7 +2,7 @@ status: 200
 content-type: image/svg+xml; charset=utf-8
 cache-control: public, max-age=1800, s-maxage=1800
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 262" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="495" height="262"><style>@media (prefers-color-scheme:dark){[fill="#ffffff"]{fill:#0d1117}[stroke="#d0d7de"]{stroke:#30363d}[fill="#24292f"]{fill:#c9d1d9}[fill="#57606a"]{fill:#8b949e}[fill="#eaeef2"]{fill:#21262d}[fill="#eeeeeeec"]{fill:#44444444}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 262" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="495" height="262"><style>@media (prefers-color-scheme:dark){[fill="#ffffff"]{fill:#0d1117}[stroke="#d0d7de"]{stroke:#30363d}[fill="#24292f"]{fill:#c9d1d9}[fill="#57606a"]{fill:#8b949e}[fill="#eaeef2"]{fill:#21262d}[fill="#0969da"]{fill:#58a6ff}[fill="#ffffff"]{fill:#0d1117}[fill="#eeeeeeec"]{fill:#44444444}}</style>
 <rect x="0.5" y="0.5" width="494" height="261" rx="6" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20" y="32" fill="#24292f" font-size="18" font-weight="bold">kovdmm on Code::Stats</text>
 <text x="20" y="55" fill="#57606a" font-size="13"><tspan fill="#24292f" font-weight="bold">Level 27</tspan> · 1,234,567 XP · 19,833 XP to next level</text>

@@ -2,7 +2,7 @@ status: 200
 content-type: image/svg+xml; charset=utf-8
 cache-control: public, max-age=1800, s-maxage=1800
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 621 162" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="621" height="162"><style>@media (prefers-color-scheme:dark){[fill="#ffffff"]{fill:#0d1117}[stroke="#d0d7de"]{stroke:#30363d}[fill="#24292f"]{fill:#c9d1d9}[fill="#57606a"]{fill:#8b949e}[fill="#eaeef2"]{fill:#21262d}[fill="#eeeeeeec"]{fill:#44444444}[fill="#ffdfb6"]{fill:#5a2e0a}[fill="#fdac54"]{fill:#9a4f12}[fill="#e16f24"]{fill:#e3822a}[fill="#953800"]{fill:#ffb86b}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 621 162" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="621" height="162"><style>@media (prefers-color-scheme:dark){[fill="#ffffff"]{fill:#0d1117}[stroke="#d0d7de"]{stroke:#30363d}[fill="#24292f"]{fill:#c9d1d9}[fill="#57606a"]{fill:#8b949e}[fill="#eaeef2"]{fill:#21262d}[fill="#0969da"]{fill:#58a6ff}[fill="#ffffff"]{fill:#0d1117}[fill="#eeeeeeec"]{fill:#44444444}[fill="#ffdfb6"]{fill:#5a2e0a}[fill="#fdac54"]{fill:#9a4f12}[fill="#e16f24"]{fill:#e3822a}[fill="#953800"]{fill:#ffb86b}}</style>
 <rect x="0.5" y="0.5" width="620" height="161" rx="6" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20" y="32" fill="#24292f" font-size="18" font-weight="bold">kovdmm activity on Code::Stats</text>
 <text x="20" y="55" fill="#57606a" font-size="13"><tspan fill="#24292f" font-weight="bold">640,640 XP</tspan> · 228 active days in the last year</text>

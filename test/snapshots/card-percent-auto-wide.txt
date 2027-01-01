@@ -2,7 +2,7 @@ status: 200
 content-type: image/svg+xml; charset=utf-8
 cache-control: public, max-age=1800, s-maxage=1800
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 165" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="846" height="165"><style>@media (prefers-color-scheme:dark){[fill="#ffffff"]{fill:#0d1117}[stroke="#d0d7de"]{stroke:#30363d}[fill="#24292f"]{fill:#c9d1d9}[fill="#57606a"]{fill:#8b949e}[fill="#eaeef2"]{fill:#21262d}[fill="#eeeeeeec"]{fill:#44444444}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 165" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="846" height="165"><style>@media (prefers-color-scheme:dark){[fill="#ffffff"]{fill:#0d1117}[stroke="#d0d7de"]{stroke:#30363d}[fill="#24292f"]{fill:#c9d1d9}[fill="#57606a"]{fill:#8b949e}[fill="#eaeef2"]{fill:#21262d}[fill="#0969da"]{fill:#58a6ff}[fill="#ffffff"]{fill:#0d1117}[fill="#eeeeeeec"]{fill:#44444444}}</style>
 <clipPath id="bar"><rect x="25" y="55" width="796" height="8" rx="4"/></clipPath>
 <rect x="0.5" y="0.5" width="845" height="164" rx="6" fill="#ffffff" stroke="#d0d7de"/>
 <text x="25" y="35" fill="#24292f" font-size="18" font-weight="bold">kovdmm: top languages</text>

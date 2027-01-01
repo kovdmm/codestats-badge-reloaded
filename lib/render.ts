@@ -16,6 +16,7 @@ import {
   type CommonOptions,
   type Entry,
   type Look,
+  type Palette,
   type Theme,
 } from "badges-core";
 import { formatNumber, stat, xpToNext, type CodeStatsUser, type Stat } from "./codestats.js";
@@ -34,6 +35,8 @@ const THEME = {
     text: "#c9d1d9",
     muted: "#8b949e",
     track: "#21262d",
+    pill: "#58a6ff",
+    pillText: "#0d1117",
     empty: "#44444444",
   },
   light: {
@@ -42,13 +45,14 @@ const THEME = {
     text: "#24292f",
     muted: "#57606a",
     track: "#eaeef2",
+    pill: "#0969da",
+    pillText: "#ffffff",
     empty: "#eeeeeeec",
   },
 } satisfies Theme;
 const BADGE_COLORS: Record<string, string> = { blue: "#0969da", red: "#b1361e" };
 /** Color of the activity squares when `color` is missing or unknown */
 const ACTIVITY_COLOR = "blue";
-const PILL = "#0969da";
 
 /** Where this site differs from the others: thin bars, long names cut, a bar for the total under the header */
 const LOOK: Look = {
@@ -63,13 +67,14 @@ const LOOK: Look = {
 };
 
 /** One language as a card entry; the bar is in the color of the language, the total's bar has `neutral` */
-const entry = (label: string, s: Stat, barColor: string): Entry => ({
+const entry = (label: string, s: Stat, barColor: string, t: Palette): Entry => ({
   label,
   level: `Level ${s.level}`,
   value: `${formatNumber(s.xp)} XP`,
   progress: s.progress,
   barColor,
-  pillColor: PILL,
+  pillColor: t.pill,
+  pillTextColor: t.pillText,
 });
 
 /**
@@ -77,8 +82,10 @@ const entry = (label: string, s: Stat, barColor: string): Entry => ({
  * @param label The name for the strip (a language or "Total")
  * @param language False for the total, which has a neutral bar instead of a language color
  */
-export const bar = (label: string, s: Stat, options: CommonOptions = {}, language = true): string =>
-  strip(entry(label, s, language ? langColor(label) : palette(options.theme, THEME).muted), LOOK, options);
+export const bar = (label: string, s: Stat, options: CommonOptions = {}, language = true): string => {
+  const t = palette(options.theme, THEME);
+  return strip(entry(label, s, language ? langColor(label) : t.muted, t), LOOK, options);
+};
 
 /**
  * Renders a Code::Stats card with the total level and the top languages.
@@ -99,7 +106,7 @@ export function card(data: CodeStatsUser, languages: [name: string, xp: number][
       leadFill: t.text,
       summary: `${formatNumber(total.xp)} XP · ${formatNumber(xpToNext(total))} XP to next level`,
       total: { progress: total.progress, fill: t.muted },
-      entries: languages.map(([name, xp]) => entry(name, stat(xp), langColor(name))),
+      entries: languages.map(([name, xp]) => entry(name, stat(xp), langColor(name), t)),
     },
     LOOK,
     { ...options, layout },
