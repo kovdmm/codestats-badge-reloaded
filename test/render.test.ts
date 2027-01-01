@@ -77,7 +77,7 @@ test("only successful images are cached", async (t) => {
 test("a wider image is laid out, not scaled", async (t) => {
   mockApi(t);
   assert.match(await call(card, "user=kovdmm&width=846"), /viewBox="0 0 846 \d+"[^>]* width="846" height="\d+">/);
-  assert.match(await call(activity, "user=kovdmm&width=846"), /viewBox="0 0 846 171"[^>]* width="846" height="171">/);
+  assert.match(await call(activity, "user=kovdmm&width=846"), /viewBox="0 0 846 191"[^>]* width="846" height="191">/);
   assert.match(await call(card, "user=kovdmm&width=330"), /viewBox="0 0 495 \d+"[^>]* width="330"/);
   assert.match(await call(card, "user=kovdmm&width=99999"), /width="2000"/);
   assert.match(await call(card, "user=kovdmm&width=abc"), /width="495"/);
@@ -157,10 +157,18 @@ test("badge takes its own width and height", async (t) => {
 test("activity sums XP and buckets days into four levels", async (t) => {
   mockApi(t);
   const svg = await call(activity, "user=kovdmm");
-  assert.match(svg, /6,400 XP on 4 days in the last year/);
+  assert.match(svg, /kovdmm: activity<\/text>/);
+  assert.match(svg, /<tspan [^>]*>6,400 XP<\/tspan> · 4 active days in the last year/);
   assert.doesNotMatch(svg, /2001-01-01/);
-  const opacities = [...svg.matchAll(/fill-opacity="([\d.]+)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual([...new Set(opacities)].sort(), ["0.3", "0.55", "0.8"]);
+  // the default color is blue; three of the four levels occur in the sample
+  const fills = [...svg.matchAll(/<rect x="[\d.]+" y="[\d.]+" width="9" height="9" rx="2" fill="(#\w+)"/g)].map(
+    (m) => m[1],
+  );
+  assert.deepStrictEqual([...new Set(fills)].filter((f) => f !== "#44444444").sort(), [
+    "#0c2d6b",
+    "#1a5fc4",
+    "#388bfd",
+  ]);
   const values = [100, 200, 300, 400, 500, 600, 700, 800];
   const levels = quartiles([0, ...values]);
   assert.deepStrictEqual(
@@ -169,13 +177,38 @@ test("activity sums XP and buckets days into four levels", async (t) => {
   );
 });
 
+test("color picks the squares; an unknown color is the default, blue", async (t) => {
+  mockApi(t);
+  const fills = async (query: string) =>
+    new Set([...(await call(activity, query)).matchAll(/width="9" height="9" rx="2" fill="(#\w+)"/g)].map((m) => m[1]));
+  const blue = await fills("user=kovdmm");
+  assert.ok(blue.has("#388bfd"));
+  for (const color of ["nope", "__proto__", "BLUE", ""])
+    assert.deepStrictEqual(await fills(`user=kovdmm&color=${color}`), blue, color);
+  assert.ok((await fills("user=kovdmm&color=green")).has("#2ea043"));
+  assert.ok((await fills("user=kovdmm&color=green&theme=light")).has("#1a7f37"));
+  const auto = await call(activity, "user=kovdmm&color=purple&theme=auto");
+  assert.match(auto, /\[fill="#8250df"\]\{fill:#a371f7\}/);
+});
+
+test("card bars are thin and in the color of the language; the total is neutral", async (t) => {
+  mockApi(t);
+  const svg = await call(card, "user=kovdmm");
+  assert.match(svg, /<rect x="140" y="\d+" width="150" height="6" rx="3" fill="#21262d"\/>/);
+  assert.match(svg, /height="6" rx="3" fill="#3178c6"\/>/); // TypeScript
+  assert.match(svg, /<rect x="20" y="67" width="\d+" height="6" rx="3" fill="#8b949e"\/>/);
+  assert.doesNotMatch(svg, /#58a6ff/);
+  const title = svg.match(/<text [^>]*fill="(#\w+)" font-size="18"/)?.[1];
+  assert.strictEqual(title, "#c9d1d9");
+});
+
 test("weekStart=monday moves the first day of the week", async (t) => {
   mockApi(t);
   const sunday = await call(activity, "user=kovdmm");
   const monday = await call(activity, "user=kovdmm&weekStart=monday");
   assert.notStrictEqual(sunday, monday);
-  assert.match(sunday, /<rect x="20" y="48"/);
-  assert.match(monday, /<rect x="20" y="48"/);
+  assert.match(sunday, /<rect x="20" y="68"/);
+  assert.match(monday, /<rect x="20" y="68"/);
 });
 
 test("compact-bar layout draws one bar and percentages of the shown languages", async (t) => {

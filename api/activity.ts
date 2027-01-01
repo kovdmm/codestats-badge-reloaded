@@ -8,6 +8,7 @@ export const GET = (request: Request): Promise<Response> => {
     const data = await getUser(q.get("user"));
     return activity(data, {
       theme: q.get("theme"),
+      color: q.get("color"),
       weekStart: q.get("weekStart"),
       width: q.get("width"),
       borderless: q.get("borderless") === "true",

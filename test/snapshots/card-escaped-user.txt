@@ -4,38 +4,38 @@ cache-control: public, max-age=1800, s-maxage=1800
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 262" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="495" height="262">
 <rect x="0.5" y="0.5" width="494" height="261" rx="6" fill="#0d1117" stroke="#30363d"/>
-<text x="20" y="32" fill="#58a6ff" font-size="18" font-weight="bold">a&#60;b&#38;c on Code::Stats</text>
+<text x="20" y="32" fill="#c9d1d9" font-size="18" font-weight="bold">a&#60;b&#38;c on Code::Stats</text>
 <text x="20" y="55" fill="#8b949e" font-size="13"><tspan fill="#c9d1d9" font-weight="bold">Level 27</tspan> · 1,234,567 XP · 19,833 XP to next level</text>
-<rect x="20" y="66" width="455" height="8" rx="4" fill="#30363d"/>
-<rect x="20" y="66" width="352" height="8" rx="4" fill="#58a6ff"/>
+<rect x="20" y="67" width="455" height="6" rx="3" fill="#21262d"/>
+<rect x="20" y="67" width="352" height="6" rx="3" fill="#8b949e"/>
 <text x="20" y="103" fill="#c9d1d9" font-size="13">TypeScript</text>
-<rect x="140" y="94" width="150" height="10" rx="5" fill="#30363d"/>
-<rect x="140" y="94" width="54" height="10" rx="5" fill="#58a6ff"/>
+<rect x="140" y="96" width="150" height="6" rx="3" fill="#21262d"/>
+<rect x="140" y="96" width="54" height="6" rx="3" fill="#3178c6"/>
 <text x="305" y="103" fill="#c9d1d9" font-size="12">Level 19</text>
 <text x="475" y="103" fill="#8b949e" font-size="12" text-anchor="end">600,000 XP</text>
 <text x="20" y="129" fill="#c9d1d9" font-size="13">Rust</text>
-<rect x="140" y="120" width="150" height="10" rx="5" fill="#30363d"/>
-<rect x="140" y="120" width="103" height="10" rx="5" fill="#58a6ff"/>
+<rect x="140" y="122" width="150" height="6" rx="3" fill="#21262d"/>
+<rect x="140" y="122" width="103" height="6" rx="3" fill="#dea584"/>
 <text x="305" y="129" fill="#c9d1d9" font-size="12">Level 13</text>
 <text x="475" y="129" fill="#8b949e" font-size="12" text-anchor="end">300,000 XP</text>
 <text x="20" y="155" fill="#c9d1d9" font-size="13">C#</text>
-<rect x="140" y="146" width="150" height="10" rx="5" fill="#30363d"/>
-<rect x="140" y="146" width="101" height="10" rx="5" fill="#58a6ff"/>
+<rect x="140" y="148" width="150" height="6" rx="3" fill="#21262d"/>
+<rect x="140" y="148" width="101" height="6" rx="3" fill="#178600"/>
 <text x="305" y="155" fill="#c9d1d9" font-size="12">Level 9</text>
 <text x="475" y="155" fill="#8b949e" font-size="12" text-anchor="end">150,000 XP</text>
 <text x="20" y="181" fill="#c9d1d9" font-size="13">&#60;unknown&#62;</text>
-<rect x="140" y="172" width="150" height="10" rx="5" fill="#30363d"/>
-<rect x="140" y="172" width="73" height="10" rx="5" fill="#58a6ff"/>
+<rect x="140" y="174" width="150" height="6" rx="3" fill="#21262d"/>
+<rect x="140" y="174" width="73" height="6" rx="3" fill="#6e7681"/>
 <text x="305" y="181" fill="#c9d1d9" font-size="12">Level 7</text>
 <text x="475" y="181" fill="#8b949e" font-size="12" text-anchor="end">90,000 XP</text>
 <text x="20" y="207" fill="#c9d1d9" font-size="13">Python</text>
-<rect x="140" y="198" width="150" height="10" rx="5" fill="#30363d"/>
-<rect x="140" y="198" width="17" height="10" rx="5" fill="#58a6ff"/>
+<rect x="140" y="200" width="150" height="6" rx="3" fill="#21262d"/>
+<rect x="140" y="200" width="17" height="6" rx="3" fill="#3572a5"/>
 <text x="305" y="207" fill="#c9d1d9" font-size="12">Level 6</text>
 <text x="475" y="207" fill="#8b949e" font-size="12" text-anchor="end">60,000 XP</text>
 <text x="20" y="233" fill="#c9d1d9" font-size="13">Markdown</text>
-<rect x="140" y="224" width="150" height="10" rx="5" fill="#30363d"/>
-<rect x="140" y="224" width="93" height="10" rx="5" fill="#58a6ff"/>
+<rect x="140" y="226" width="150" height="6" rx="3" fill="#21262d"/>
+<rect x="140" y="226" width="93" height="6" rx="3" fill="#083fa1"/>
 <text x="305" y="233" fill="#c9d1d9" font-size="12">Level 4</text>
 <text x="475" y="233" fill="#8b949e" font-size="12" text-anchor="end">34,567 XP</text>
 </svg>

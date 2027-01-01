@@ -17,11 +17,16 @@ export const GET = (request: Request): Promise<Response> => {
     const s = stat(xp);
 
     if (q.get("style") === "bar") {
-      return bar(lang ? name : "Total", s, {
-        theme: q.get("theme"),
-        width: q.get("width"),
-        borderless: q.get("borderless") === "true",
-      });
+      return bar(
+        lang ? name : "Total",
+        s,
+        {
+          theme: q.get("theme"),
+          width: q.get("width"),
+          borderless: q.get("borderless") === "true",
+        },
+        Boolean(lang),
+      );
     }
 
     return badge(name, `Level ${s.level} · ${formatNumber(s.xp)} XP`, "blue", {

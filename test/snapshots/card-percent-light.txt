@@ -5,8 +5,8 @@ cache-control: public, max-age=1800, s-maxage=1800
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 215" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="495" height="215">
 <clipPath id="bar"><rect x="25" y="55" width="445" height="8" rx="4"/></clipPath>
 <rect x="0.5" y="0.5" width="494" height="214" rx="6" fill="#ffffff" stroke="#d0d7de"/>
-<text x="25" y="35" fill="#0969da" font-size="18" font-weight="bold">kovdmm: top languages</text>
-<rect x="25" y="55" width="445" height="8" rx="4" fill="#d0d7de"/>
+<text x="25" y="35" fill="#24292f" font-size="18" font-weight="bold">kovdmm: top languages</text>
+<rect x="25" y="55" width="445" height="8" rx="4" fill="#eaeef2"/>
 <g clip-path="url(#bar)">
 <rect x="25" y="55" width="209.32" height="8" fill="#3178c6"/>
 <rect x="234.32" y="55" width="104.66" height="8" fill="#dea584"/>
