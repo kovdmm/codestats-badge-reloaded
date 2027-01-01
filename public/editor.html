@@ -39,80 +39,98 @@
 
       <div class="columns">
         <form id="form">
-          <label>Code::Stats username<input name="user" placeholder="your username" autocomplete="off" /></label>
-          <label
-            >Type<select name="type">
-              <option value="card">Language card</option>
-              <option value="activity">Activity</option>
-              <option value="badge">Single badge</option>
-              <option value="bar">Language bar</option>
-            </select></label
-          >
-          <label data-for="card badge bar">Language (empty = all)<input name="lang" placeholder="TypeScript" /></label>
-          <label data-for="card activity bar"
-            >Theme<select name="theme">
-              <option value="auto">Auto (follows the viewer)</option>
-              <option value="dark">Dark</option>
-              <option value="light">Light</option>
-            </select></label
-          >
-          <label data-for="activity"
-            >Week starts on<select name="weekStart">
-              <option value="sunday">Sunday (as on GitHub)</option>
-              <option value="monday">Monday</option>
-            </select></label
-          >
-          <label data-for="activity"
-            >Color<select name="color">
-              <option value="blue" selected>Blue</option>
-              <option value="green">Green</option>
-              <option value="purple">Purple</option>
-              <option value="orange">Orange</option>
-              <option value="red">Red</option>
-            </select></label
-          >
-          <p class="note" id="auto-note">
-            Auto follows the viewer’s browser, not necessarily the theme they picked on GitHub. The two can differ,
-            although people who like dark tend to have it on in both. For a fixed look, choose Dark or Light.
-          </p>
-          <label data-for="card">Languages shown<input name="limit" type="number" min="1" max="30" value="6" /></label>
-          <label data-for="card"
-            >Layout<select name="layout">
-              <option value="rows">Rows with bars</option>
-              <option value="grid">Language tiles</option>
-              <option value="compact-bar">Compact bar (up to 10 languages)</option>
-            </select></label
-          >
-          <label data-for="card activity badge bar"
-            >Width, px (empty = default)<input name="width" type="number" min="50" max="2000" step="10"
-          /></label>
-          <label data-for="badge"
-            >Height, px (20 = like other badges)<input
-              name="height"
-              type="number"
-              min="16"
-              max="60"
-              placeholder="28"
-              list="heights" /><datalist id="heights">
-              <option value="20"></option>
-              <option value="28"></option></datalist
-          ></label>
-          <label
-            >Link to<select name="link">
-              <option value="site">This site</option>
-              <option value="profile">Profile</option>
-              <option value="source"></option>
-              <option value="none">No link</option>
-            </select></label
-          >
-          <label class="check" data-for="card activity badge bar"
-            ><input type="checkbox" name="full" /> Full README width</label
-          >
-          <label class="check" data-for="card activity bar"
-            ><input type="checkbox" name="borderless" /> Borderless</label
-          >
-          <label class="check" data-for="card"><input type="checkbox" name="compact" /> Compact</label>
-          <label class="check" data-for="card"><input type="checkbox" name="nobar" /> Hide progress bars</label>
+          <fieldset class="group">
+            <legend>What to show</legend>
+            <label>Code::Stats username<input name="user" placeholder="your username" autocomplete="off" /></label>
+            <label
+              >Type<select name="type">
+                <option value="card">Language card</option>
+                <option value="activity">Activity</option>
+                <option value="badge">Single badge</option>
+                <option value="bar">Language bar</option>
+              </select></label
+            >
+            <label data-for="card badge bar"
+              >Language (empty = all)<input name="lang" placeholder="TypeScript"
+            /></label>
+            <label data-for="card"
+              >Languages shown<input name="limit" type="number" min="1" max="30" value="6"
+            /></label>
+            <label data-for="card"
+              >Layout<select name="layout">
+                <option value="rows">Rows with bars</option>
+                <option value="grid">Language tiles</option>
+                <option value="compact-bar">Compact bar (up to 10 languages)</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset class="group">
+            <legend>Look</legend>
+            <div class="field" data-for="card activity bar">
+              <label
+                >Theme<select name="theme">
+                  <option value="auto">Auto (follows the viewer)</option>
+                  <option value="dark">Dark</option>
+                  <option value="light">Light</option>
+                </select></label
+              >
+              <p class="note" id="auto-note">
+                Auto follows the viewer’s browser, not necessarily the theme they picked on GitHub. The two can differ,
+                although people who like dark tend to have it on in both. For a fixed look, choose Dark or Light.
+              </p>
+            </div>
+            <label data-for="activity"
+              >Color<select name="color">
+                <option value="blue" selected>Blue</option>
+                <option value="green">Green</option>
+                <option value="purple">Purple</option>
+                <option value="orange">Orange</option>
+                <option value="red">Red</option>
+              </select></label
+            >
+            <label data-for="activity"
+              >Week starts on<select name="weekStart">
+                <option value="sunday">Sunday (as on GitHub)</option>
+                <option value="monday">Monday</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset class="group">
+            <legend>Size</legend>
+            <label data-for="card activity badge bar"
+              >Width, px (empty = default)<input name="width" type="number" min="50" max="2000" step="10"
+            /></label>
+            <label data-for="badge"
+              >Height, px (20 = like other badges)<input
+                name="height"
+                type="number"
+                min="16"
+                max="60"
+                placeholder="28"
+                list="heights" /><datalist id="heights">
+                <option value="20"></option>
+                <option value="28"></option></datalist
+            ></label>
+          </fieldset>
+          <fieldset class="group">
+            <legend>Link and options</legend>
+            <label
+              >Link to<select name="link">
+                <option value="site">This site</option>
+                <option value="profile">Profile</option>
+                <option value="source"></option>
+                <option value="none">No link</option>
+              </select></label
+            >
+            <label class="check" data-for="card activity badge bar"
+              ><input type="checkbox" name="full" /> Full README width</label
+            >
+            <label class="check" data-for="card activity bar"
+              ><input type="checkbox" name="borderless" /> Borderless</label
+            >
+            <label class="check" data-for="card"><input type="checkbox" name="compact" /> Compact</label>
+            <label class="check" data-for="card"><input type="checkbox" name="nobar" /> Hide progress bars</label>
+          </fieldset>
         </form>
 
         <div class="output">
