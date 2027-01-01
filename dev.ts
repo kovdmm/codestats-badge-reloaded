@@ -19,6 +19,7 @@ const pages = new Map<string, [file: string, type: string]>([
   ["/style.css", ["style.css", "text/css"]],
   ["/editor.js", ["editor.js", "text/javascript"]],
   ["/landing.js", ["landing.js", "text/javascript"]],
+  ["/footer.js", ["footer.js", "text/javascript"]],
   ["/logo.svg", ["logo.svg", "image/svg+xml"]],
   ["/activity-demo.svg", ["activity-demo.svg", "image/svg+xml"]],
 ]);
