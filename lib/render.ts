@@ -46,6 +46,8 @@ const THEME = {
   },
 } satisfies Theme;
 const BADGE_COLORS: Record<string, string> = { blue: "#0969da", red: "#b1361e" };
+/** Color of the activity squares when `color` is missing or unknown */
+const ACTIVITY_COLOR = "blue";
 const PILL = "#0969da";
 
 /** Where this site differs from the others: thin bars, long names cut, a bar for the total under the header */
@@ -119,7 +121,7 @@ export const activityLevel = (xp: number, [q1, q2, q3]: [number, number, number]
  * @param data The Code::Stats user data
  */
 export function activity(data: CodeStatsUser, options: ActivityOptions = {}): string {
-  const theme = activityTheme(THEME, options.color);
+  const theme = activityTheme(THEME, options.color, ACTIVITY_COLOR);
   const t = palette(options.theme, theme);
   const levelFills = activityLevels(t);
   const daily = activityDays(options).map((day): [day: string, xp: number] => [day, data.dates[day] ?? 0]);
@@ -133,7 +135,7 @@ export function activity(data: CodeStatsUser, options: ActivityOptions = {}): st
   }));
   return drawActivity(
     {
-      title: `${cut(data.user, 28)}: activity`,
+      title: `${cut(data.user, 28)} activity on Code::Stats`,
       titleFill: t.text,
       lead: `${formatNumber(total)} XP`,
       leadFill: t.text,

@@ -157,7 +157,7 @@ test("badge takes its own width and height", async (t) => {
 test("activity sums XP and buckets days into four levels", async (t) => {
   mockApi(t);
   const svg = await call(activity, "user=kovdmm");
-  assert.match(svg, /kovdmm: activity<\/text>/);
+  assert.match(svg, /kovdmm activity on Code::Stats<\/text>/);
   assert.match(svg, /<tspan [^>]*>6,400 XP<\/tspan> · 4 active days in the last year/);
   assert.doesNotMatch(svg, /2001-01-01/);
   // the default color is blue; three of the four levels occur in the sample

@@ -57,6 +57,7 @@ const cases: [name: string, handler: Handler, query: string][] = [
   ["activity-auto", activity, "user=kovdmm&theme=auto"],
   ["activity-wide", activity, "user=kovdmm&width=846"],
   ["activity-monday", activity, "user=kovdmm&weekStart=monday"],
+  ["activity-blue", activity, "user=kovdmm&color=blue"],
   ["activity-green", activity, "user=kovdmm&color=green"],
   ["activity-purple-light", activity, "user=kovdmm&color=purple&theme=light"],
   ["activity-orange-auto", activity, "user=kovdmm&color=orange&theme=auto"],
